@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ulasan pelanggan disahkan untuk Burger No. 2 Paling Sedap — baca testimoni sebenar atau kongsi pengalaman anda sendiri.">
+    <meta name="theme-color" content="#17130F">
+    <title>Ulasan Pelanggan | Burger No. 2 Paling Sedap</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="reviews" data-role="user">
+
+<a class="skip-link" href="#main">Langkau ke kandungan</a>
+
+<!-- ============================== NAVIGATION ============================== -->
+<header class="site-nav">
+    <div class="shell nav-inner">
+        <a class="brand" href="utama.html">
+            <span class="brand-mark"><i class="fa-solid fa-burger"></i></span>
+            <span class="brand-word">Burger <b>No. 2</b><small>Paling Sedap</small></span>
+        </a>
+
+        <button class="nav-burger" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav class="nav-menu" id="navMenu" aria-label="Main">
+            <a class="nav-item" href="utama.html" data-i18n="nav_home"></a>
+            <a class="nav-item" href="semua-menu.html" data-i18n="nav_menu"></a>
+            <a class="nav-item active" href="ulasan.html" aria-current="page" data-i18n="nav_reviews"></a>
+            <a class="nav-item" href="delivery-social.html" data-i18n="nav_delivery"></a>
+
+            <div class="nav-tools">
+                <div class="lang-switch" role="group" aria-label="Language">
+                    <button class="lang-btn active" type="button" data-lang="ms" aria-pressed="true">BM</button>
+                    <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+                </div>
+                <button type="button" class="btn btn-amber btn-sm position-relative" data-cart-open>
+                    <i class="fa-solid fa-bag-shopping"></i> <span data-i18n="nav_cart"></span>
+                    <span class="position-absolute badge rounded-pill bg-danger d-none" id="cartBadge" style="top:-6px;left:100%">0</span>
+                </button>
+                <button type="button" class="icon-btn" data-logout data-i18n-title="nav_logout" aria-label="Sign out">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- ============================== PAGE HEAD ============================== -->
+<section class="page-head">
+    <div class="shell">
+        <span class="eyebrow eyebrow--light" data-i18n="rev_eyebrow"></span>
+        <h1 data-i18n="rev_title"></h1>
+        <p data-i18n="rev_sub"></p>
+    </div>
+</section>
+
+<main id="main">
+    <section class="section">
+        <div class="shell">
+
+            <!-- Rating summary -->
+            <div class="card-surface card-pad mb-4">
+                <div class="rating-hero">
+                    <div class="rating-score">
+                        <div class="score" id="avgScore">—</div>
+                        <div class="stars" id="avgStars" aria-hidden="true"></div>
+                        <div class="count"><span data-i18n="rev_based"></span> <strong id="reviewCount">0</strong> <span data-i18n="rev_reviews"></span></div>
+                    </div>
+
+                    <div>
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                            <h2 class="mb-0" style="font-size:1.1rem" data-i18n="rev_dist"></h2>
+                            <button type="button" class="btn btn-ember btn-sm" data-bs-toggle="modal" data-bs-target="#reviewModal">
+                                <i class="fa-solid fa-pen-to-square"></i> <span data-i18n="rev_write"></span>
+                            </button>
+                        </div>
+                        <div class="rating-bars" id="ratingBars"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews grid -->
+            <div class="row g-4" id="reviewGrid"></div>
+
+        </div>
+    </section>
+</main>
+
+<!-- ============================ REVIEW MODAL ============================ -->
+<div class="modal fade" id="reviewModal" tabindex="-1" aria-labelledby="reviewModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0" style="border-radius:22px;overflow:hidden">
+            <div class="modal-header bg-white border-bottom px-4">
+                <div>
+                    <h2 class="mb-0" id="reviewModalTitle" style="font-size:1.15rem" data-i18n="rev_form_title"></h2>
+                    <p class="text-muted-2 mb-0" style="font-size:.78rem" data-i18n="rev_form_sub"></p>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <form id="reviewForm" novalidate>
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label" for="revName" data-i18n="rev_name"></label>
+                        <input type="text" class="form-control" id="revName" autocomplete="name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="revProduct" data-i18n="rev_product"></label>
+                        <select class="form-select" id="revProduct"></select>
+                    </div>
+
+                    <div class="mb-3">
+                        <span class="form-label d-block" data-i18n="rev_rating"></span>
+                        <div class="d-flex gap-1" id="revStars" role="group" aria-label="Rating">
+                            <button type="button" class="btn btn-sm btn-outline-ink px-2 py-1" aria-pressed="true" aria-label="1"><i class="fa-solid fa-star"></i></button>
+                            <button type="button" class="btn btn-sm btn-outline-ink px-2 py-1" aria-pressed="true" aria-label="2"><i class="fa-solid fa-star"></i></button>
+                            <button type="button" class="btn btn-sm btn-outline-ink px-2 py-1" aria-pressed="true" aria-label="3"><i class="fa-solid fa-star"></i></button>
+                            <button type="button" class="btn btn-sm btn-outline-ink px-2 py-1" aria-pressed="true" aria-label="4"><i class="fa-solid fa-star"></i></button>
+                            <button type="button" class="btn btn-sm btn-outline-ink px-2 py-1" aria-pressed="true" aria-label="5"><i class="fa-solid fa-star"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="mb-0">
+                        <label class="form-label" for="revComment" data-i18n="rev_comment"></label>
+                        <textarea class="form-control" id="revComment" rows="4" required></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer bg-light px-4">
+                    <button type="button" class="btn btn-outline-ink" data-bs-dismiss="modal" data-i18n="cancel"></button>
+                    <button type="submit" class="btn btn-ember px-4"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="rev_submit"></span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ================================ FOOTER ================================ -->
+<footer class="site-footer">
+    <div class="shell">
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <a class="brand" href="utama.html">
+                    <span class="brand-mark"><i class="fa-solid fa-burger"></i></span>
+                    <span class="brand-word">Burger <b>No. 2</b><small>Paling Sedap</small></span>
+                </a>
+                <p class="mt-3" data-i18n="foot_about"></p>
+                <span class="footer-contact"><i class="fa-brands fa-whatsapp"></i> 011-5338 3110</span>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <h5 data-i18n="foot_explore"></h5>
+                <ul>
+                    <li><a href="utama.html" data-i18n="nav_home"></a></li>
+                    <li><a href="semua-menu.html" data-i18n="nav_menu"></a></li>
+                    <li><a href="ulasan.html" data-i18n="nav_reviews"></a></li>
+                    <li><a href="delivery-social.html" data-i18n="nav_delivery"></a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <h5 data-i18n="foot_admin"></h5>
+                <ul>
+                    <li><a href="index.html">Portal akses</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="menu.html" data-i18n="rail_menu"></a></li>
+                    <li><a href="reviews.html" data-i18n="rail_orders"></a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-2">
+                <h5 data-i18n="foot_contact"></h5>
+                <ul>
+                    <li><span data-i18n="hours_value"></span></li>
+                    <li><span data-i18n="address_value"></span></li>
+                    <li><a href="https://wa.me/601153383110" target="_blank" rel="noopener">wa.me/601153383110</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 Burger No. 2 Paling Sedap. <span data-i18n="foot_rights"></span></span>
+            <span data-i18n="foot_note"></span>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

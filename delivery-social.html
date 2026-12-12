@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tempah Burger No. 2 Paling Sedap melalui GrabFood, foodpanda, ShopeeFood atau WhatsApp. Lihat lokasi, waktu operasi dan media sosial rasmi.">
+    <meta name="theme-color" content="#17130F">
+    <title>Delivery &amp; Sosial | Burger No. 2 Paling Sedap</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="delivery" data-role="user">
+
+<a class="skip-link" href="#main">Langkau ke kandungan</a>
+
+<!-- ============================== NAVIGATION ============================== -->
+<header class="site-nav">
+    <div class="shell nav-inner">
+        <a class="brand" href="utama.html">
+            <span class="brand-mark"><i class="fa-solid fa-burger"></i></span>
+            <span class="brand-word">Burger <b>No. 2</b><small>Paling Sedap</small></span>
+        </a>
+
+        <button class="nav-burger" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav class="nav-menu" id="navMenu" aria-label="Main">
+            <a class="nav-item" href="utama.html" data-i18n="nav_home"></a>
+            <a class="nav-item" href="semua-menu.html" data-i18n="nav_menu"></a>
+            <a class="nav-item" href="ulasan.html" data-i18n="nav_reviews"></a>
+            <a class="nav-item active" href="delivery-social.html" aria-current="page" data-i18n="nav_delivery"></a>
+
+            <div class="nav-tools">
+                <div class="lang-switch" role="group" aria-label="Language">
+                    <button class="lang-btn active" type="button" data-lang="ms" aria-pressed="true">BM</button>
+                    <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+                </div>
+                <button type="button" class="btn btn-amber btn-sm position-relative" data-cart-open>
+                    <i class="fa-solid fa-bag-shopping"></i> <span data-i18n="nav_cart"></span>
+                    <span class="position-absolute badge rounded-pill bg-danger d-none" id="cartBadge" style="top:-6px;left:100%">0</span>
+                </button>
+                <button type="button" class="icon-btn" data-logout data-i18n-title="nav_logout" aria-label="Sign out">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- ============================== PAGE HEAD ============================== -->
+<section class="page-head">
+    <div class="shell">
+        <span class="eyebrow eyebrow--light" data-i18n="del_eyebrow"></span>
+        <h1 data-i18n="del_title"></h1>
+        <p data-i18n="del_sub"></p>
+    </div>
+</section>
+
+<main id="main">
+
+    <!-- ========================= DELIVERY PLATFORMS ========================= -->
+    <section class="section">
+        <div class="shell">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow" data-i18n="del_s1_title"></span>
+                    <h2 class="mb-1" data-i18n="del_s1_title"></h2>
+                    <p data-i18n="del_s1_sub"></p>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6 col-xl-4">
+                    <a class="card-surface card-pad card-hover d-flex align-items-center gap-3 h-100" href="https://r.grab.com/o/RZ7JFzUf" target="_blank" rel="noopener">
+                        <span class="feature-icon is-mint mb-0"><i class="fa-solid fa-bag-shopping"></i></span>
+                        <span class="flex-grow-1">
+                            <strong class="d-block">GrabFood</strong>
+                            <small class="text-muted-2" data-i18n="ch_order_app"></small>
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-muted-2"></i>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <a class="card-surface card-pad card-hover d-flex align-items-center gap-3 h-100" href="https://foodpanda.go.link/k548z" target="_blank" rel="noopener">
+                        <span class="feature-icon mb-0" style="background:#FDE8F1;color:#D70F64"><i class="fa-solid fa-motorcycle"></i></span>
+                        <span class="flex-grow-1">
+                            <strong class="d-block">foodpanda</strong>
+                            <small class="text-muted-2" data-i18n="ch_order_app"></small>
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-muted-2"></i>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <a class="card-surface card-pad card-hover d-flex align-items-center gap-3 h-100" href="https://shopee.com.my/universal-link/now-food/shop/20330710" target="_blank" rel="noopener">
+                        <span class="feature-icon is-amber mb-0"><i class="fa-solid fa-utensils"></i></span>
+                        <span class="flex-grow-1">
+                            <strong class="d-block">ShopeeFood</strong>
+                            <small class="text-muted-2" data-i18n="ch_order_app"></small>
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-muted-2"></i>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <a class="card-surface card-pad card-hover d-flex align-items-center gap-3 h-100" href="https://misirakyat.com/order/84w7w2" target="_blank" rel="noopener">
+                        <span class="feature-icon mb-0"><i class="fa-solid fa-store"></i></span>
+                        <span class="flex-grow-1">
+                            <strong class="d-block">Misi Rakyat</strong>
+                            <small class="text-muted-2" data-i18n="ch_order_app"></small>
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-muted-2"></i>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <a class="card-surface card-pad card-hover d-flex align-items-center gap-3 h-100" href="https://wa.me/601153383110" target="_blank" rel="noopener">
+                        <span class="feature-icon is-mint mb-0"><i class="fa-brands fa-whatsapp"></i></span>
+                        <span class="flex-grow-1">
+                            <strong class="d-block" data-i18n="ch_wa"></strong>
+                            <small class="text-muted-2" data-i18n="ch_wa_desc"></small>
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-muted-2"></i>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <a class="card-surface card-pad card-hover d-flex align-items-center gap-3 h-100" href="https://wa.me/c/601153383110" target="_blank" rel="noopener">
+                        <span class="feature-icon is-amber mb-0"><i class="fa-solid fa-book-open"></i></span>
+                        <span class="flex-grow-1">
+                            <strong class="d-block" data-i18n="ch_catalog"></strong>
+                            <small class="text-muted-2" data-i18n="ch_catalog_desc"></small>
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-muted-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <p class="form-hint mt-3 mb-0"><i class="fa-solid fa-circle-info me-1"></i><span data-i18n="del_note"></span></p>
+        </div>
+    </section>
+
+    <!-- ============================ SOCIAL MEDIA ============================ -->
+    <section class="section--tight section" style="background:var(--paper-2)">
+        <div class="shell">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow" data-i18n="del_s2_title"></span>
+                    <h2 class="mb-1" data-i18n="del_s2_title"></h2>
+                    <p data-i18n="del_s2_sub"></p>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <a class="card-surface card-pad card-hover d-flex align-items-center gap-3 h-100" href="https://www.tiktok.com/@burgerno2palingsedap" target="_blank" rel="noopener">
+                        <span class="feature-icon mb-0" style="background:#111;color:#fff"><i class="fa-brands fa-tiktok"></i></span>
+                        <span class="flex-grow-1">
+                            <strong class="d-block">TikTok</strong>
+                            <small class="text-muted-2">@burgerno2palingsedap</small>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a class="card-surface card-pad card-hover d-flex align-items-center gap-3 h-100" href="https://www.instagram.com/burgerno2" target="_blank" rel="noopener">
+                        <span class="feature-icon mb-0" style="background:#FDE8F1;color:#C13584"><i class="fa-brands fa-instagram"></i></span>
+                        <span class="flex-grow-1">
+                            <strong class="d-block">Instagram</strong>
+                            <small class="text-muted-2">@burgerno2</small>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a class="card-surface card-pad card-hover d-flex align-items-center gap-3 h-100" href="https://www.facebook.com/share/1ZfbxmVHvN/" target="_blank" rel="noopener">
+                        <span class="feature-icon mb-0" style="background:#EAF0FD;color:#1B4FBF"><i class="fa-brands fa-facebook-f"></i></span>
+                        <span class="flex-grow-1">
+                            <strong class="d-block">Facebook</strong>
+                            <small class="text-muted-2">Burger No. 2 Paling Sedap</small>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== LOCATION ============================== -->
+    <section class="section">
+        <div class="shell">
+            <div class="card-surface" style="overflow:hidden">
+                <div class="row g-0">
+                    <div class="col-lg-7 p-4 p-lg-5">
+                        <span class="eyebrow" data-i18n="del_s3_title"></span>
+                        <h2 data-i18n="del_s3_title"></h2>
+                        <p class="text-muted-2" data-i18n="del_s3_sub"></p>
+
+                        <div class="row g-3 mt-2">
+                            <div class="col-sm-6">
+                                <div class="feature-icon is-amber"><i class="fa-regular fa-clock"></i></div>
+                                <h3 style="font-size:.95rem" class="mt-2" data-i18n="hours_label"></h3>
+                                <p class="mb-0" style="font-size:.88rem" data-i18n="hours_value"></p>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="feature-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                <h3 style="font-size:.95rem" class="mt-2" data-i18n="address_label"></h3>
+                                <p class="mb-0" style="font-size:.88rem" data-i18n="address_value"></p>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="feature-icon is-mint"><i class="fa-brands fa-whatsapp"></i></div>
+                                <h3 style="font-size:.95rem" class="mt-2" data-i18n="phone_label"></h3>
+                                <p class="mb-0" style="font-size:.88rem">017-565 6280 · 011-5338 3110</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2 mt-4">
+                            <a href="https://g.co/kgs/VHXJ7Ca" target="_blank" rel="noopener" class="btn btn-ember">
+                                <i class="fa-solid fa-location-arrow"></i> <span data-i18n="maps_btn"></span>
+                            </a>
+                            <a href="https://wa.me/601153383110" target="_blank" rel="noopener" class="btn btn-wa">
+                                <i class="fa-brands fa-whatsapp"></i> <span data-i18n="wa_btn"></span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
+                             alt="Gerai Burger No. 2 Paling Sedap" class="w-100 h-100" style="object-fit:cover;min-height:320px" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ================================ FOOTER ================================ -->
+<footer class="site-footer">
+    <div class="shell">
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <a class="brand" href="utama.html">
+                    <span class="brand-mark"><i class="fa-solid fa-burger"></i></span>
+                    <span class="brand-word">Burger <b>No. 2</b><small>Paling Sedap</small></span>
+                </a>
+                <p class="mt-3" data-i18n="foot_about"></p>
+                <span class="footer-contact"><i class="fa-brands fa-whatsapp"></i> 011-5338 3110</span>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <h5 data-i18n="foot_explore"></h5>
+                <ul>
+                    <li><a href="utama.html" data-i18n="nav_home"></a></li>
+                    <li><a href="semua-menu.html" data-i18n="nav_menu"></a></li>
+                    <li><a href="ulasan.html" data-i18n="nav_reviews"></a></li>
+                    <li><a href="delivery-social.html" data-i18n="nav_delivery"></a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <h5 data-i18n="foot_admin"></h5>
+                <ul>
+                    <li><a href="index.html">Portal akses</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="menu.html" data-i18n="rail_menu"></a></li>
+                    <li><a href="reviews.html" data-i18n="rail_orders"></a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-2">
+                <h5 data-i18n="foot_contact"></h5>
+                <ul>
+                    <li><span data-i18n="hours_value"></span></li>
+                    <li><span data-i18n="address_value"></span></li>
+                    <li><a href="https://wa.me/601153383110" target="_blank" rel="noopener">wa.me/601153383110</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 Burger No. 2 Paling Sedap. <span data-i18n="foot_rights"></span></span>
+            <span data-i18n="foot_note"></span>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
